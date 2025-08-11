@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create Workout Plan</title>
+</head>
+<body>
+  <h2>Create Workout Plan</h2>
+  <form id="planForm">
+    <label>Title:</label><br>
+    <input type="text" id="title"><br><br>
+
+    <label>Trainer ID:</label><br>
+    <input type="number" id="trainerId"><br><br>
+
+    <h3>Exercise</h3>
+    <label>Name:</label><br>
+    <input type="text" id="exerciseName"><br>
+    <label>Sets:</label><br>
+    <input type="number" id="sets"><br>
+    <label>Reps:</label><br>
+    <input type="number" id="reps"><br>
+    <label>Rest Time (sec):</label><br>
+    <input type="number" id="restTime"><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    document.getElementById('planForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+
+      const planData = {
+        title: document.getElementById('title').value,
+        trainerId: document.getElementById('trainerId').value,
+        exercises: [
+          {
+            name: document.getElementById('exerciseName').value,
+            sets: document.getElementById('sets').value,
+            reps: document.getElementById('reps').value,
+            restTime: document.getElementById('restTime').value
+          }
+        ]
+      };
+
+      const response = await fetch('/api/plans/create', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(planData)
+      });
+
+      if (response.ok) {
+        alert('Workout plan created!');
+      } else {
+        alert('Error creating plan.');
+      }
+    });
+  </script>
+</body>
+</html>

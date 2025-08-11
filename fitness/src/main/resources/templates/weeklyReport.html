@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>View Weekly Report</title>
+</head>
+<body>
+    <h1>Weekly Report</h1>
+    <form th:action="@{/report}" method="get">
+        <label for="userId">Enter User ID:</label>
+        <input type="number" name="userId" required>
+        <button type="submit">Get Report</button>
+    </form>
+</body>
+</html>
